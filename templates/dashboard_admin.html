@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HelpDesk</title>
+</head>
+<body>
+    <h2>Bem-vindo {{ current_user.username }}</h2>
+    <a href="{{ url_for('logout') }}">Sair</a>
+
+    <h3>Chamados em aberto</h3>
+    <ul>
+        {% for chamado in chamados_abertos %}
+            <li>
+                <strong>{{ chamado.titulo }}</strong> - {{ chamado.status }}<br>
+                {{ chamado.descricao }} - Urgência: {{ chamado.urgencia }}<br> 
+                <a href="{{ url_for('iniciar_atendimento', chamado_id=chamado.id) }}"><button>Iniciar atendimento</button></a>
+            </li>
+        {% else %}
+            <li>Nenhum chamado encontrado</li>
+        {% endfor %}
+    </ul>
+    
+    <h3>Chamados em atendimento</h3>
+    <ul>
+        {% for chamado in chamados_em_atendimento %}
+            <li>
+                <strong>{{ chamado.titulo }}</strong> - {{ chamado.status }}<br>
+                {{ chamado.descricao }}<br>
+                <a href="{{ url_for('finalizar_atendimento', chamado_id=chamado.id) }}"><button>Finalizar atendimento</button></a>
+            </li>
+        {% else %}
+            <li>Nenhum chamado encontrado</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Chamados concluídos</h3>
+    <ul>
+        {% for chamado in chamados_concluidos %}
+            <li>
+                <strong>{{ chamado.titulo }}</strong> - {{ chamado.status }}<br>
+                {{ chamado.descricao }}<br>
+            </li>
+        {% else %}
+            <li>Nenhum chamado encontrado</li>
+        {% endfor %}
+    </ul>
+
+
+    <h3>Usuários</h3>
+    <ul>
+        {% for user in users %}
+            <li>{{ user.username }}</li>
+        {% else %}
+            <li>Nenhum usuário encontrado</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

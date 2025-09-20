@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - HelpDesk</title>
+</head>
+<body>
+    <h2>Criar Conta</h2>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Usuário" required><br>
+        <input type="password" name="password" placeholder="Senha" required><br>
+        <select name="admin" id="admin" required>
+            <option value="0">Usuário Comum</option>
+            <option value="1">Administrador</option>
+        </select>
+        <button type="submit">Cadastrar</button>
+    </form>
+    <p>Já tem conta? <a href="{{ url_for('login') }}">Faça login</a></p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HelpDesk</title>
+</head>
+<body>
+    <h2>Bem-vindo {{ current_user.username }}</h2>
+    <a href="{{ url_for('logout') }}">Sair</a>
+
+    <h3>Abrir novo chamado</h3>
+    <form method="POST" action="{{ url_for('novo_chamado') }}">
+        <input type="text" name="titulo" placeholder="Título" required><br>
+        <labellabel for="urgencia">Urgência:</label>
+        <select id="urgencia" name="urgencia" required title="Selecione a urgência">
+            <option value="" disabled selected hidden>Selecione a urgência</option>
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+        </select><br>
+        <textarea name="descricao" placeholder="Descreva o problema" required></textarea><br>
+        <button type="submit">Abrir chamado</button>
+    </form>
+
+    <h3>Meus Chamados</h3>
+    <ul>
+        {% for chamado in chamados %}
+            <li>
+                <strong>{{ chamado.titulo }}</strong> - {{ chamado.status }}<br>
+                {{ chamado.descricao }} - Urgência: {{ chamado.urgencia }}<br>
+            </li>
+        {% else %}
+            <li>Nenhum chamado encontrado</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
